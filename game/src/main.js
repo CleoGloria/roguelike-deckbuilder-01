@@ -21,8 +21,8 @@ const store = {
 
 let runCount = store.get('dawnspire-runs', 0);
 const run = new Run(params.get('seed') ?? 'dawnspire', store.get('dawnspire-ascension', 0));
-const ui = { hover: { x: -99, y: -99 }, buttons: [], floaters: [], shake: 0, heroHurt: 0, overlay: null, muted: false };
 const synth = new Synth();
+const ui = { hover: { x: -99, y: -99 }, buttons: [], floaters: [], shake: 0, heroHurt: 0, overlay: null, muted: synth.muted };
 
 if (params.get('shot')) stageShot(run, params.get('shot'));
 window.__dawnspire = { run, ui };

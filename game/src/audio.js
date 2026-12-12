@@ -2,13 +2,18 @@
 // pad under card snaps, sword hits, coins and fanfares. M toggles mute.
 
 export class Synth {
-  constructor() { this.ctx = null; this.muted = false; this.pad = null; }
+  constructor() {
+    this.ctx = null; this.pad = null;
+    // Remember the player's mute choice between sessions (M toggles it).
+    try { this.muted = localStorage.getItem('dawnspire-muted') === '1'; }
+    catch { this.muted = false; }
+  }
 
   ensure() {
     if (this.ctx || typeof AudioContext === 'undefined') return;
     this.ctx = new AudioContext();
     this.master = this.ctx.createGain();
-    this.master.gain.value = 0.5;
+    this.master.gain.value = this.muted ? 0 : 0.5;
     this.master.connect(this.ctx.destination);
     this.startPad();
   }
@@ -71,6 +76,7 @@ export class Synth {
   toggleMute() {
     this.muted = !this.muted;
     if (this.master) this.master.gain.value = this.muted ? 0 : 0.5;
+    try { localStorage.setItem('dawnspire-muted', this.muted ? '1' : '0'); } catch { /* private mode */ }
     return this.muted;
   }
 }
